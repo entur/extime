@@ -12,15 +12,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-java@v6.3.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: liberica
-          java-version: 25.0.5.1
+          java-version: 25
       - name: Cache Maven dependencies
-        uses: actions/cache@v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2/repository
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
@@ -30,10 +30,11 @@ jobs:
             ${{ runner.os }}-
       - name: Run maven build
         run: mvn verify
-      - uses: actions/upload-artifact@v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: target/*.jar
       - name: Sonar Scan
+        if: github.actor != 'dependabot[bot]'
         env:
           SONAR_TOKEN: ${{ secrets.ENTUR_SONAR_PASSWORD }}
           SONAR_PROJECT_NAME: ${{ github.event.repository.name }}
@@ -52,13 +53,13 @@ jobs:
   docker-build:
     if: github.repository_owner == 'entur' && github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: [maven-verify]
-    uses: entur/gha-docker/.github/workflows/build.yml@v1.14.0
+    uses: entur/gha-docker/.github/workflows/build.yml@v1
     with:
       build_artifact_name: artifact
       build_artifact_path: target
   docker-push:
     needs: [docker-build]
-    uses: entur/gha-docker/.github/workflows/push.yml@v1.14.0
+    uses: entur/gha-docker/.github/workflows/push.yml@v1
 
   docker-scan:
     needs: [docker-build]
@@ -67,7 +68,7 @@ jobs:
       image_artifact: ${{ needs.docker-build.outputs.image_artifact }}
 
   helm-lint:
-    uses: entur/gha-helm/.github/workflows/lint.yml@v2.1.0
+    uses: entur/gha-helm/.github/workflows/lint.yml@v2
     with:
       environment: dev
 
@@ -75,7 +76,7 @@ jobs:
   deploy-dev:
     if: ${{ github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
     needs: [ helm-lint, docker-push ]
-    uses: entur/gha-helm/.github/workflows/deploy.yml@v2.1.0
+    uses: entur/gha-helm/.github/workflows/deploy.yml@v2
     with:
       environment: dev
       image: ${{ needs.docker-push.outputs.image_name }}:${{ needs.docker-push.outputs.image_tag}}
@@ -105,7 +106,7 @@ jobs:
   deploy-tst:
     if: ${{ github.ref == 'refs/heads/master' }}
     needs: [ docker-push, approval-tst ]
-    uses: entur/gha-helm/.github/workflows/deploy.yml@v2.1.0
+    uses: entur/gha-helm/.github/workflows/deploy.yml@v2
     with:
       environment: tst
       image: ${{ needs.docker-push.outputs.image_name }}:${{ needs.docker-push.outputs.image_tag}}
@@ -135,7 +136,7 @@ jobs:
   deploy-prd:
     if: ${{ github.ref == 'refs/heads/master' }}
     needs: [ docker-push, approval-prd ]
-    uses: entur/gha-helm/.github/workflows/deploy.yml@v2.1.0
+    uses: entur/gha-helm/.github/workflows/deploy.yml@v2
     with:
       environment: prd
       image: ${{ needs.docker-push.outputs.image_name }}:${{ needs.docker-push.outputs.image_tag}}
