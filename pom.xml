@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.entur.ror</groupId>
         <artifactId>superpom</artifactId>
-        <version>7.6.0</version>
+        <version>7.7.0</version>
     </parent>
 
     <groupId>no.rutebanken.extime</groupId>
@@ -31,7 +31,7 @@
     </licenses>
 
     <properties>
-        <entur.helpers.version>7.4.0</entur.helpers.version>
+        <entur.helpers.version>7.5.0</entur.helpers.version>
         <spring-cloud-gcp-dependencies.version>8.3.1</spring-cloud-gcp-dependencies.version>
 
         <threeten-jaxb-core.version>2.2.0</threeten-jaxb-core.version>
