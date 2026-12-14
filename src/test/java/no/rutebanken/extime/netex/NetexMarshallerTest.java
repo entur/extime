@@ -47,7 +47,7 @@ class NetexMarshallerTest {
     private static JAXBElement<PublicationDeliveryStructure> publicationDelivery(String participant) {
         ObjectFactory objectFactory = new ObjectFactory();
         return objectFactory.createPublicationDelivery(new PublicationDeliveryStructure()
-                .withVersion("1.15:NO-NeTEx-networktimetable:1.5")
+                .withVersion("1.16:NO-NeTEx-networktimetable:1.6")
                 .withPublicationTimestamp(LocalDateTime.of(2026, 8, 17, 3, 58))
                 .withParticipantRef(participant));
     }

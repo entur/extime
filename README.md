@@ -16,6 +16,8 @@ Extime makes use of the following dataset provided by Avinor:
 ## Output
 Extimes converts the flight data into a set of NeTEx documents packaged as a zip file following the [Nordic NeTEx Profile delivery format](https://enturas.atlassian.net/wiki/spaces/PUBLIC/pages/728563782/General+information+NeTEx#Generalinformation:NeTEx-PublicationDeliveryExchanginginformation).
 
+The documents are NeTEx 1.16 and declare the version `1.16:NO-NeTEx-networktimetable:1.6`.
+
 # Scope
 Extime extracts and converts only a subset of the flights published by Avinor. Flight are filtered through a whitelist of airports and a whitelist of airlines.
  
