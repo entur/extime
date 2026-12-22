@@ -43,6 +43,7 @@
 
         <netex-java-model.version>2.0.16.3</netex-java-model.version>
         <netex-parser-java.version>4.0.21</netex-parser-java.version>
+        <janino.version>3.1.12</janino.version>
 
         <!-- empty argLine property, the value is set up by Jacoco during unit tests execution -->
         <argLine/>
@@ -156,6 +157,7 @@
         <dependency>
             <groupId>org.codehaus.janino</groupId>
             <artifactId>janino</artifactId>
+            <version>${janino.version}</version>
             <scope>runtime</scope>
         </dependency>
 
