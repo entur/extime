@@ -7,6 +7,16 @@ common:
   service:
     internalPort: 8080
   container:
+    env:
+      # JVM flags. The java launcher reads JDK_JAVA_OPTIONS and logs it once at start ("Picked up ...").
+      # The value is in the pod spec, so a change rolls the pods and needs no new image.
+      - name: JDK_JAVA_OPTIONS
+        value: >-
+          -server
+          -Xmx512m
+          -XX:ActiveProcessorCount=1
+          -Dspring.config.additional-location=/etc/application-config/application.properties
+          -Dfile.encoding=UTF-8
     image: <+artifacts.primary.image>
     cpu: 1
     memory: 800
@@ -32,8 +42,6 @@ common:
     enabled: false
   configmap:
     data:
-      JDK_JAVA_OPTIONS: -server -Xmx512m -XX:ActiveProcessorCount=1 -Dspring.config.additional-location=/etc/application-config/application.properties
-        -Dfile.encoding=UTF-8
       TZ: Europe/Oslo
     enabled: true
     toEnv: true
